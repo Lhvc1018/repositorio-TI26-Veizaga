@@ -1,0 +1,5 @@
+Requisito,Mínimo,Encontrado,Cumple
+Registros,5000,41188,True
+Columnas,13,21,True
+Numéricas originales,10,10,True
+Categóricas sin y,3,10,True
