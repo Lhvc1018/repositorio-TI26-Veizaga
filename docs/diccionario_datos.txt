@@ -1,0 +1,27 @@
+Diccionario de datos
+
+Fuente: bank-additional-names.txt y UCI Bank Marketing.
+
+- age: Edad del cliente en años.
+- duration: Duración de la llamada en segundos. Se excluye de los modelos porque se conoce después de llamar.
+- campaign: Número de contactos de la campaña actual, incluido el registrado. El modelo supone conocido el número del intento planificado.
+- pdays: Días desde el contacto de una campaña anterior. El valor 999 significa que no hubo contacto previo.
+- previous: Número de contactos anteriores a la campaña actual.
+- emp.var.rate: Tasa de variación del empleo. Indicador trimestral del contexto económico.
+- cons.price.idx: Índice de precios al consumidor. Indicador mensual.
+- cons.conf.idx: Índice de confianza del consumidor. Indicador mensual.
+- euribor3m: Tasa Euribor a tres meses. Indicador diario del contexto financiero.
+- nr.employed: Indicador trimestral del número de empleados. Se conserva la escala de la fuente.
+- job: Tipo de trabajo, por ejemplo admin. o technician.
+- marital: Estado civil. divorced también incluye viudez según la descripción de la fuente.
+- education: Nivel de estudios.
+- default: Si registra incumplimiento de crédito.
+- housing: Si tiene préstamo de vivienda.
+- loan: Si tiene préstamo personal.
+- contact: Canal de contacto: cellular o telephone.
+- month: Mes del contacto.
+- day_of_week: Día de la semana.
+- poutcome: Resultado de la campaña anterior: failure, nonexistent o success.
+- y: Respuesta objetivo: yes significa que contrató el depósito a plazo y no que no lo contrató.
+
+contactado_antes se deriva de pdays y no es una columna original.

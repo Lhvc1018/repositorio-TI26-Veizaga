@@ -1,0 +1,9 @@
+{
+  "dataset_url": "https://www.kaggle.com/datasets/volodymyrgavrysh/bank-marketing-campaigns-dataset",
+  "download_date": "2026-12-08",
+  "rows": 41188,
+  "columns": 21,
+  "sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "source_description": "data/raw/bank-additional-names.txt",
+  "license": "CC BY 4.0 según UCI"
+}
