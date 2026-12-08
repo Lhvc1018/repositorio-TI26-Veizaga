@@ -38,7 +38,7 @@ Si Kaggle rechaza una descarga, coloca el CSV en `data/raw/bank-additional-full.
 - `docs/informe_final.pdf` e informe editable en Word.
 - `docs/presentacion.pdf` para exponer.
 - `docs/guia_defensa.pdf` y Word con explicación paso a paso y cambios para clase.
-- `evidencias/` contiene gráficos de ejecuciones reales y capturas cuando estén disponibles.
+- `evidencias/` contiene gráficos de ejecuciones reales y capturas de los resultados guardados.
 - `data/raw/` guarda los datos originales y `data/processed/` los preparados y resultados.
 
 ## Decisiones importantes

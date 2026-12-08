@@ -138,7 +138,8 @@ f'PR-AUC reportado como Average Precision: {num(m.PR_AUC_AP,4)}. Es útil con la
 'Base matemática: para datos centrados Z, la covarianza es S = Z^T Z / (n - 1). Z^T indica la matriz transpuesta. Los autovectores principales definen las combinaciones ZW.',
 'Objetivo: maximizar la varianza proyectada bajo componentes ortogonales. Equivale a minimizar el error de reconstrucción de rango reducido.',
 f'Con objetivo de 95 %, se eligieron {len(pc)} componentes que conservan {pct(pc.acumulada.iloc[-1])}. Dos componentes muestran solo {pct(pc.acumulada.iloc[1])}.',
-'Las cargas indican qué variables forman cada componente. El signo completo puede cambiar sin alterar la solución. No se interpretan como efectos causales.',
+'PC1 resume sobre todo el contexto económico: euribor3m (0,465), emp.var.rate (0,459) y nr.employed (0,454). PC2 destaca el contacto anterior: pdays (0,553) y contactado_antes (0,553). PC3 combina principalmente edad (0,701) y confianza del consumidor (0,622).',
+'Las cargas son pesos, no efectos causales. El signo completo puede cambiar sin alterar la solución.',
 'PCA reduce dimensiones. No crea grupos de clientes ni evalúa clasificación por sí mismo. Conservar 98,13 % de varianza no significa 98,13 % de aciertos.'], '04_pca.png'),
 ('11 Entorno de campañas para Monte Carlo',[
 'Se construyó un entorno con reset y step. Cada episodio representa una campaña de hasta tres decisiones para un cliente simulado.',
@@ -225,6 +226,12 @@ def build_document(name, sections):
         c.drawRightString(558,25,'LI22   '+str(doc.page))
     SimpleDocTemplate(str(DOCS/(name+'.pdf')),pagesize=(612,792),leftMargin=54,rightMargin=54,topMargin=42,bottomMargin=42).build(story,onFirstPage=footer,onLaterPages=footer)
 
+for number, title, description, filename in [
+    (17, 'Captura de Naive Bayes', 'Se observan las métricas, la matriz de confusión y las curvas del clasificador.', '01_naive_bayes.png'),
+    (18, 'Captura de PCA', 'Se observan los pesos de las variables, la varianza acumulada y la proyección de prueba.', '02_pca.png'),
+    (19, 'Captura de Monte Carlo', 'Se observan las estrategias comparadas y las curvas del entorno simulado.', '03_monte_carlo.png')]:
+    if (ROOT/'evidencias/capturas'/filename).exists():
+        sections.append((f'{number} {title}', [description, 'Captura completa de la vista de GitHub con los resultados guardados de una ejecución local. La barra de tareas y la hora permanecen visibles. Los archivos PNG originales están en evidencias/capturas/.'], 'capturas/'+filename))
 build_document('informe_final',sections)
 
 guide=[
@@ -290,7 +297,7 @@ guide=[
 'VARIANZA_OBJETIVO = 0.95 significa conservar al menos 95 % de la variación numérica de entrenamiento.',
 'El resultado seleccionó siete componentes y conservó 98,13 %. Se supera 95 % porque no se puede tomar una fracción de componente.',
 'Dos componentes de la gráfica conservan 59,38 %. Esa vista pierde información respecto a las siete dimensiones.',
-'Los pesos o cargas muestran qué columnas forman cada componente. El signo puede invertirse sin cambiar lo esencial.',
+'Los pesos muestran qué columnas forman cada componente. PC1 resume principalmente el contexto económico. PC2 resume el contacto anterior. PC3 combina edad y confianza del consumidor. El signo puede invertirse sin cambiar lo esencial.',
 'PCA no crea grupos. El color de los puntos usa la respuesta después del ajuste únicamente para interpretar.',
 'Varianza explicada no es precisión. PCA puede conservar mucha información sin mejorar la predicción.'],None),
 ('7 Entender la campaña simulada',[
@@ -396,7 +403,7 @@ readme+='''
 - `docs/informe_final.pdf` e informe editable en Word.
 - `docs/presentacion.pdf` para exponer.
 - `docs/guia_defensa.pdf` y Word con explicación paso a paso y cambios para clase.
-- `evidencias/` contiene gráficos de ejecuciones reales y capturas cuando estén disponibles.
+- `evidencias/` contiene gráficos de ejecuciones reales y capturas de los resultados guardados.
 - `data/raw/` guarda los datos originales y `data/processed/` los preparados y resultados.
 
 ## Decisiones importantes
