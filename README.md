@@ -46,7 +46,7 @@ Si Kaggle rechaza una descarga, coloca el CSV en `data/raw/bank-additional-full.
 Se retira `duration` porque se conoce después de llamar. Se ajustan escalado y categorías solo con entrenamiento.
 Se conserva `unknown` como dato no reportado y se distingue `pdays=999` mediante una bandera.
 PCA usa entradas numéricas sin la etiqueta. Los costos y efectos de promoción de Monte Carlo son supuestos simulados.
-Los cuadernos incluyen resultados locales ejecutados. Abrirlos en Colab permite repetirlos allí.
+Los cuadernos incluyen resultados ejecutados. Para demostrar en Visual Studio Code abre un cuaderno, selecciona el Python de `.venv` y pulsa `Run All`. Los pasos están en `docs/ejecutar_en_vscode.txt`.
 
 ## Resultados
 

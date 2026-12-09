@@ -230,7 +230,9 @@ for number, title, description, filename in [
     (17, 'Captura de Naive Bayes', 'Se observan las métricas, la matriz de confusión y las curvas del clasificador.', '01_naive_bayes.png'),
     (18, 'Captura de PCA', 'Se observan los pesos de las variables, la varianza acumulada y la proyección de prueba.', '02_pca.png'),
     (19, 'Captura de Monte Carlo', 'Se observan las estrategias comparadas y las curvas del entorno simulado.', '03_monte_carlo.png')]:
-    if (ROOT/'evidencias/capturas'/filename).exists():
+    if (ROOT/'evidencias/vscode'/filename).exists():
+        sections.append((f'{number} {title}', [description, 'Captura completa de la ejecución del cuaderno en Visual Studio Code. Se utiliza el entorno Python local del proyecto. La barra de tareas y la hora permanecen visibles. Los PNG originales están en evidencias/vscode/.'], 'vscode/'+filename))
+    elif (ROOT/'evidencias/capturas'/filename).exists():
         sections.append((f'{number} {title}', [description, 'Captura completa de la vista de GitHub con los resultados guardados de una ejecución local. La barra de tareas y la hora permanecen visibles. Los archivos PNG originales están en evidencias/capturas/.'], 'capturas/'+filename))
 build_document('informe_final',sections)
 
@@ -351,6 +353,16 @@ guide=[
 '¿Hay un modelo ganador? No hay un ganador entre tareas distintas. Cada uno responde una pregunta diferente.',
 '¿La promoción funciona de verdad? Este trabajo no lo demuestra. Su efecto en el entorno se eligió como supuesto.',
 '¿Los cuadernos tienen resultados reales? Sí, contienen salidas de ejecución local. No se presenta esa ejecución como una sesión de Colab.'],None)]
+guide.insert(1, ('Preparar la demostración en Visual Studio Code', [
+'Abre la carpeta repositorio-TI26-Veizaga. Usa las extensiones Python y Jupyter. En este equipo ya están instaladas.',
+'Abre 03_supervised_model.ipynb. Selecciona arriba a la derecha el Python de .venv. Es el entorno que contiene las librerías del proyecto.',
+'Run All ejecuta todas las celdas en orden. El triángulo de una celda ejecuta solamente esa parte. El número entre corchetes indica el orden de ejecución.',
+'Espera hasta que termine. Si aparece un error rojo, lee el mensaje y no presentes resultados viejos como si pertenecieran a la nueva ejecución.',
+'Muestra las métricas y explica qué significan. Repite con 04 para PCA y con 05 para Monte Carlo.',
+'Ctrl+S guarda el cuaderno y sus resultados. Reiniciar el kernel borra variables temporales. Después de reiniciar debes ejecutar desde el principio.',
+'Para cambiar algo modifica un parámetro y ejecuta de nuevo las celdas que dependen de él. Lo más sencillo para practicar es volver a ejecutar todo.',
+'No necesitas Docker ni CMD durante esta demostración. Necesitas Visual Studio Code, el entorno Python y los archivos del proyecto.'
+], None))
 build_document('guia_defensa',guide)
 
 # Diccionario y procedencia en texto para consultar desde GitHub.
@@ -411,7 +423,7 @@ readme+='''
 Se retira `duration` porque se conoce después de llamar. Se ajustan escalado y categorías solo con entrenamiento.
 Se conserva `unknown` como dato no reportado y se distingue `pdays=999` mediante una bandera.
 PCA usa entradas numéricas sin la etiqueta. Los costos y efectos de promoción de Monte Carlo son supuestos simulados.
-Los cuadernos incluyen resultados locales ejecutados. Abrirlos en Colab permite repetirlos allí.
+Los cuadernos incluyen resultados ejecutados. Para demostrar en Visual Studio Code abre un cuaderno, selecciona el Python de `.venv` y pulsa `Run All`. Los pasos están en `docs/ejecutar_en_vscode.txt`.
 
 ## Resultados
 
