@@ -1,0 +1,30 @@
+DEMOSTRACION EN VISUAL STUDIO CODE
+
+1. Abre la carpeta repositorio-TI26-Veizaga
+2. Instala las extensiones Python y Jupyter si usas otro equipo
+3. Habilita la carpeta solo si reconoces los archivos
+4. Abre notebooks/03_supervised_model.ipynb
+5. Arriba a la derecha selecciona LI22 Python o el Python de .venv
+6. Pulsa Run All para ejecutar todas las celdas en orden
+7. Explica la tabla de metricas y la matriz de confusion
+8. Repite con 04_unsupervised_model.ipynb y explica componentes y varianza
+9. Repite con 05_reinforcement_learning.ipynb y explica acciones costos y recompensas
+10. Guarda cada cuaderno con Ctrl+S
+
+CAMBIOS PARA PRACTICAR
+
+03: cambia UMBRAL de 0.50 a 0.30 y pulsa Run All para volver a ejecutar todo
+Explica que suelen aumentar los positivos detectados y tambien las falsas alarmas
+Elige el umbral con validacion si vas a usarlo fuera de esta demostracion
+
+04: cambia VARIANZA_OBJETIVO de 0.95 a 0.90 y ejecuta el cuaderno de nuevo
+Revisa cuantos componentes eligio y cuanta variacion conserva
+
+05: cambia EPISODIOS de 30000 a 10000 y ejecuta el cuaderno de nuevo
+Compara recompensas y acciones aprendidas
+Si cambias COSTOS vuelve a entrenar y evaluar para obtener otra politica
+
+No necesitas Docker para este proyecto
+No necesitas CMD durante la exposicion si el entorno ya esta preparado
+Los triangulos ejecutan una celda y Run All ejecuta todo el cuaderno
+Si reinicias el kernel se borran sus variables temporales pero los archivos guardados permanecen
