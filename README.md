@@ -37,7 +37,6 @@ Si Kaggle rechaza una descarga, coloca el CSV en `data/raw/bank-additional-full.
 
 - `docs/informe_final.pdf` e informe editable en Word.
 - `docs/presentacion.pdf` para exponer.
-- `docs/guia_defensa.pdf` y Word con explicación paso a paso y cambios para clase.
 - `evidencias/` contiene gráficos de ejecuciones reales y capturas de los resultados guardados.
 - `data/raw/` guarda los datos originales y `data/processed/` los preparados y resultados.
 
@@ -46,7 +45,7 @@ Si Kaggle rechaza una descarga, coloca el CSV en `data/raw/bank-additional-full.
 Se retira `duration` porque se conoce después de llamar. Se ajustan escalado y categorías solo con entrenamiento.
 Se conserva `unknown` como dato no reportado y se distingue `pdays=999` mediante una bandera.
 PCA usa entradas numéricas sin la etiqueta. Los costos y efectos de promoción de Monte Carlo son supuestos simulados.
-Los cuadernos incluyen resultados ejecutados. Para demostrar en Visual Studio Code abre un cuaderno, selecciona el Python de `.venv` y pulsa `Run All`. Los pasos están en `docs/ejecutar_en_vscode.txt`.
+Los cuadernos incluyen resultados ejecutados. Para demostrar en Visual Studio Code abre un cuaderno, selecciona el Python de `.venv` y pulsa `Run All`.
 
 ## Resultados
 

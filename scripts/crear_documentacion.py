@@ -1,4 +1,4 @@
-"""Genera informe y guía desde resultados ya ejecutados. No entrena modelos."""
+"""Genera el informe desde resultados ya ejecutados. No entrena modelos."""
 from pathlib import Path
 import json
 import hashlib
@@ -236,135 +236,6 @@ for number, title, description, filename in [
         sections.append((f'{number} {title}', [description, 'Captura completa de la vista de GitHub con los resultados guardados de una ejecución local. La barra de tareas y la hora permanecen visibles. Los archivos PNG originales están en evidencias/capturas/.'], 'capturas/'+filename))
 build_document('informe_final',sections)
 
-guide=[
-('Guía para defender y modificar el proyecto',[
-'Esta guía es para practicar. El informe es la entrega formal. Los seis cuadernos conservan el código que ejecuta cada etapa.',
-'Explicación inicial: «Mi escenario es efectividad de campañas. Uso Naive Bayes para clasificar respuestas, PCA para resumir medidas y Monte Carlo para aprender decisiones simuladas».',
-'No memorices porcentajes sin su significado. Una contratación positiva es y = yes. Una campaña es el proceso de contactar para ofrecer el depósito.',
-'Datos: 41.188 filas originales, 21 columnas, diez numéricas y diez categóricas sin contar y. Después de quitar 12 duplicados quedan 41.176.',
-'Los únicos campos de configuración que normalmente necesitas están al principio: SEMILLA y PORCENTAJE_PRUEBA. Cada notebook puede ejecutarse por separado.',
-'Para usar Colab abre el enlace de su cuaderno en README. Ejecuta desde la primera celda. Si Kaggle falla, sube el CSV a data/raw.',
-'Regla para los cambios: modifica el parámetro, ejecuta de nuevo el cuaderno y explica qué cambió. No cambies los resultados escritos a mano.'],None),
-('1 Qué decir del dataset',[
-'«Son registros de llamadas de un banco portugués. La respuesta dice si se contrató un depósito a plazo».',
-'Un depósito a plazo es un producto donde el cliente deja dinero durante un período acordado. El trabajo estudia contratación, no monto ni rentabilidad real.',
-'«Lo elegí porque cumple los mínimos y contiene características del cliente, antecedentes y respuesta conocida».',
-'Numéricas: medidas o conteos. Categóricas: nombres o alternativas como trabajo, día o canal.',
-'unknown es dato no reportado. No significa no. pdays = 999 indica que no hubo contacto anterior.',
-'duration mide duración de la llamada. Se elimina porque al decidir antes de llamar todavía no existe esa información.',
-'«No puedo asegurar que cada fila sea un cliente distinto porque no hay identificador».',
-'Debes confirmar con el docente la reserva. Cambiar de enlace no vuelve diferente al mismo dataset.'],None),
-('2 Entender el cuaderno 01 EDA',[
-'EDA significa revisar los datos antes de modelar. No crea todavía un predictor.',
-'Path localiza carpetas. pandas lee y maneja tablas. numpy realiza operaciones numéricas. matplotlib dibuja gráficos.',
-'pd.read_csv lee el CSV. sep=";" indica punto y coma. shape informa filas y columnas. head muestra ejemplos.',
-'select_dtypes separa columnas numéricas. Las demás entradas se cuentan como categorías. Se excluye y del conteo de entradas.',
-'isna cuenta celdas vacías. eq("unknown") cuenta faltantes codificados. duplicated busca filas completas repetidas.',
-'value_counts cuenta respuestas. normalize=True las convierte en proporciones. describe muestra promedio, mínimo y máximo.',
-'En las gráficas, el conteo de no es mayor. Esa diferencia explica por qué accuracy puede engañar.',
-'La correlación describe asociación lineal. No prueba una causa. Los indicadores económicos relacionados explican por qué PCA puede resumir información.'],None),
-('3 Entender el cuaderno 02 Preparación',[
-'drop_duplicates elimina filas idénticas. copy crea una tabla independiente para no cambiar el original.',
-'contactado_antes vale 1 si pdays no era 999. Después pdays = 999 pasa a 0. La bandera conserva el significado del cambio.',
-'X es la información que recibe el modelo. y es la respuesta que intentamos acertar. duration e y se quitan de X.',
-'map convierte no en 0 y yes en 1. No transforma una variable de respuesta en entrada.',
-'train_test_split separa datos. test_size = 0.20 reserva 20 %. stratify = y mantiene proporciones parecidas de sí y no.',
-'SEMILLA = 42 permite repetir la misma selección. Otro número cambia la selección, no mejora mágicamente el modelo.',
-'SimpleImputer rellena vacíos si aparecen. StandardScaler pone las medidas en escalas comparables. OneHotEncoder transforma categorías en columnas 0/1.',
-'Pipeline une preparación y modelo. fit aprende parámetros. transform aplica lo aprendido. En prueba se utiliza transform, sin volver a aprender.',
-'¿Por qué no escalar antes de separar? Porque las medias de prueba se filtrarían hacia el entrenamiento.'],None),
-('4 Entender Naive Bayes sin complicarse',[
-'«Aprende cómo son los ejemplos sí y no y combina esa evidencia para clasificar otro registro».',
-'P(y) es la frecuencia inicial de cada clase. P(x_j | y) expresa qué tan compatible es una entrada con esa clase.',
-'Naive significa que supone independencia de las entradas una vez conocida la clase. No significa que todos los datos sean independientes de cualquier forma.',
-'GaussianNB usa una curva normal por entrada y clase. En categorías binarias esta curva es una aproximación imperfecta.',
-'var_smoothing evita problemas con varianzas muy pequeñas. Se elige entre tres valores usando validación interna.',
-'Se entrena con 24.705 filas, se elige el parámetro con 8.235 y se reajusta con 32.940. La prueba final tiene 8.236.',
-'predict_proba da una puntuación entre 0 y 1. UMBRAL = 0.50 anuncia sí cuando la puntuación es al menos 0,50.',
-'Un umbral menor suele anunciar más sí. Puede encontrar más positivos y también causar más falsas alarmas.',
-'Las probabilidades de NB no están calibradas. No las presentes como certezas de negocio.'],None),
-('5 Explicar las métricas de clasificación',[
-'VP: anunció sí y era sí. VN: anunció no y era no. FP: anunció sí pero era no. FN: anunció no pero era sí.',
-'Accuracy es la proporción total acertada. Aquí NB tuvo 82,32 %. La mayoría no hace que siempre no alcance 88,73 %.',
-'Precision responde: de los sí que anuncié, ¿cuántos eran verdaderos? Resultado: 33,60 %.',
-'Recall responde: de los sí reales, ¿cuántos encontré? Resultado: 58,30 %.',
-'F1 equilibra precision y recall. Resultado: 42,63 %. No significa porcentaje de clientes que contrataron.',
-'ROC-AUC es 0,7761 y resume ordenamiento a distintos umbrales. Average Precision es 0,3597 y mira precision-recall con énfasis en los positivos.',
-'«El modelo encuentra más positivos que siempre no, pero produce muchas falsas alarmas. Todavía necesita mejoras».',
-'Para marketing, la elección entre precision y recall depende del costo de llamar y del valor de una conversión. No se decide solo con accuracy.'],None),
-('6 Entender PCA y sus componentes',[
-'«PCA resume varias medidas numéricas en unas combinaciones llamadas componentes».',
-'Primero estandarizo porque una medida grande no debe dominar solo por su unidad.',
-'PCA recibe diez entradas numéricas preparadas y no recibe y. Las categorías quedan fuera de este PCA numérico.',
-'VARIANZA_OBJETIVO = 0.95 significa conservar al menos 95 % de la variación numérica de entrenamiento.',
-'El resultado seleccionó siete componentes y conservó 98,13 %. Se supera 95 % porque no se puede tomar una fracción de componente.',
-'Dos componentes de la gráfica conservan 59,38 %. Esa vista pierde información respecto a las siete dimensiones.',
-'Los pesos muestran qué columnas forman cada componente. PC1 resume principalmente el contexto económico. PC2 resume el contacto anterior. PC3 combina edad y confianza del consumidor. El signo puede invertirse sin cambiar lo esencial.',
-'PCA no crea grupos. El color de los puntos usa la respuesta después del ajuste únicamente para interpretar.',
-'Varianza explicada no es precisión. PCA puede conservar mucha información sin mejorar la predicción.'],None),
-('7 Entender la campaña simulada',[
-'«El CSV no es un juego interactivo. Construí un entorno que responde a las acciones del agente».',
-'Estado = (segmento, intento). Un segmento tiene éxito en campaña anterior y el otro no. Hay hasta tres intentos.',
-'Acciones: no contactar, contactar normal o contactar con promoción.',
-'reset inicia un episodio. step recibe una acción, produce una recompensa y devuelve el siguiente estado.',
-'Si convierte termina. Si no convierte se puede intentar otra vez hasta el máximo. No contactar termina con recompensa cero.',
-'Los valores 100, 10 y 18 son unidades simuladas. Una conversión aporta 100 y una llamada normal cuesta 10.',
-'Si una promoción convierte: 100 - 18 = 82. Si falla: 0 - 18 = -18.',
-'El historial fija tasas iniciales. El multiplicador 1,6 y la fatiga 0,65 son supuestos. El CSV no demuestra que una promoción cause ese cambio.',
-'Nunca presentes el retorno como ganancia real del banco.'],None),
-('8 Cómo funciona Monte Carlo',[
-'«Pruebo una campaña completa y al final sumo sus recompensas. Con muchos ejemplos aprendo qué acciones convienen».',
-'Q guarda el retorno medio de cada estado y acción. visitas cuenta cuántos ejemplos forman ese promedio.',
-'EPSILON = 0.15 hace que 15 % de las decisiones prueben una acción aleatoria. En las demás se elige un Q alto.',
-'GAMMA = 1 suma todas las recompensas sin disminuir las futuras. Los episodios terminan, por eso no hay una suma infinita.',
-'Se recorren los pasos al revés para calcular cuánto retorno quedó después de cada acción.',
-'La actualización usa el promedio: Q nuevo = Q anterior + (retorno - Q anterior) / visitas.',
-'El conjunto vistos evita actualizar dos veces el mismo par en un episodio. Esta es la versión de primera visita.',
-'Al entrenar se comienza en estados variados para practicar todos. Al evaluar se inicia en el primer intento con pesos históricos.',
-'«Es Monte Carlo porque espera el retorno del episodio. No usa la Q del siguiente estado para actualizar».'],None),
-('9 Defender resultados y limitaciones',[
-'En 10.000 episodios de evaluación, Monte Carlo obtuvo 2,649 unidades por cliente y 327 conversiones con 345 contactos.',
-'«La política evita clientes costosos bajo mis supuestos. Por eso puede mejorar retorno aunque convierta menos personas».',
-'El segmento sin éxito anterior elige no contactar. El segmento con éxito anterior elige promoción. Cambiar costos o tasas puede cambiar esa política.',
-'Las políticas de comparación son no contactar, contacto normal permanente, promoción permanente y azar.',
-'El intervalo de confianza describe variación de episodios simulados. No demuestra una rentabilidad garantizada ni contempla todas las dudas del mundo real.',
-'No comparo 42,63 % de F1 con 98,13 % de varianza y 2,649 de recompensa como si fueran tres notas iguales.',
-'Limitaciones principales: registros antiguos, ausencia de identificador, división aleatoria, supuestos de NB y costos simulados.',
-'Mejoraría la validación temporal, la calibración del clasificador y los supuestos de campaña con datos reales.'],None),
-('10 Cambios fáciles que pueden pedir en clase',[
-'Reservar 30 % para prueba: cambia PORCENTAJE_PRUEBA = 0.30 en la primera celda y reejecuta desde el inicio.',
-'Cambiar semilla: modifica SEMILLA. Explica que cambia la selección aleatoria y por eso pueden variar los resultados.',
-'Probar otro suavizado: añade un valor a SUAVIZADOS en el cuaderno 03 y reejecuta desde su celda 5.',
-'Anunciar más sí: baja UMBRAL en 03. Reejecuta selección y evaluación. Explica falsas alarmas y recall. Selecciona con validación.',
-'Conservar 90 % en PCA: cambia VARIANZA_OBJETIVO = 0.90 en 04. Reejecuta y mira cuántos componentes necesita.',
-'PCA con dos componentes: cambia n_components=2 para una demostración. Reporta su varianza real y no afirmes que conserva 95 %.',
-'Entrenar menos episodios: cambia EPISODIOS = 10000 en 05. Vuelve a ejecutar desde la celda 3.',
-'Subir costo de promoción: cambia COSTOS[2] o la lista COSTOS. Para aprender otra política reejecuta entrenamiento y evaluación.',
-'Cambiar ingreso por conversión: modifica INGRESO_CONVERSION. Es una hipótesis del entorno, no una modificación del histórico.',
-'Cambiar intentos: modifica MAX_INTENTOS antes de crear Q. Reejecuta desde los parámetros para que las dimensiones coincidan.'],None),
-('11 Orden para demostrar y preguntas rápidas',[
-'Abre primero 01 para mostrar requisitos y calidad. Después 02 para explicar que se prepara sin mirar la prueba.',
-'Ejecuta 03 y señala matriz, precision y recall. Ejecuta 04 y distingue componentes de grupos.',
-'Ejecuta 05 y muestra estados, acciones, recompensa y curva. Termina con 06 para comparar propósitos.',
-'¿Por qué no duration? Porque se conoce al terminar la llamada y la decisión es anterior.',
-'¿Por qué unknown no se convierte en no? Porque no conocer un dato no equivale a una respuesta negativa.',
-'¿Cómo cumples diez numéricas al quitar duration? El original cumple con diez y el modelo usa nueve originales más una bandera derivada.',
-'¿PCA conoce la respuesta? No. Se puede colorear después sin usarla para ajustar.',
-'¿Hay un modelo ganador? No hay un ganador entre tareas distintas. Cada uno responde una pregunta diferente.',
-'¿La promoción funciona de verdad? Este trabajo no lo demuestra. Su efecto en el entorno se eligió como supuesto.',
-'¿Los cuadernos tienen resultados reales? Sí, contienen salidas de ejecución local. No se presenta esa ejecución como una sesión de Colab.'],None)]
-guide.insert(1, ('Preparar la demostración en Visual Studio Code', [
-'Abre la carpeta repositorio-TI26-Veizaga. Usa las extensiones Python y Jupyter. En este equipo ya están instaladas.',
-'Abre 03_supervised_model.ipynb. Selecciona arriba a la derecha el Python de .venv. Es el entorno que contiene las librerías del proyecto.',
-'Run All ejecuta todas las celdas en orden. El triángulo de una celda ejecuta solamente esa parte. El número entre corchetes indica el orden de ejecución.',
-'Espera hasta que termine. Si aparece un error rojo, lee el mensaje y no presentes resultados viejos como si pertenecieran a la nueva ejecución.',
-'Muestra las métricas y explica qué significan. Repite con 04 para PCA y con 05 para Monte Carlo.',
-'Ctrl+S guarda el cuaderno y sus resultados. Reiniciar el kernel borra variables temporales. Después de reiniciar debes ejecutar desde el principio.',
-'Para cambiar algo modifica un parámetro y ejecuta de nuevo las celdas que dependen de él. Lo más sencillo para practicar es volver a ejecutar todo.',
-'No necesitas Docker ni CMD durante esta demostración. Necesitas Visual Studio Code, el entorno Python y los archivos del proyecto.'
-], None))
-build_document('guia_defensa',guide)
-
 # Diccionario y procedencia en texto para consultar desde GitHub.
 dictionary='# Diccionario de datos\n\nFuente: bank-additional-names.txt y UCI Bank Marketing.\n\n'
 dictionary+='\n'.join(f'- `{k}`: {v}.' for k,v in numericas+categoricas)
@@ -414,7 +285,6 @@ readme+='''
 
 - `docs/informe_final.pdf` e informe editable en Word.
 - `docs/presentacion.pdf` para exponer.
-- `docs/guia_defensa.pdf` y Word con explicación paso a paso y cambios para clase.
 - `evidencias/` contiene gráficos de ejecuciones reales y capturas de los resultados guardados.
 - `data/raw/` guarda los datos originales y `data/processed/` los preparados y resultados.
 
@@ -423,7 +293,7 @@ readme+='''
 Se retira `duration` porque se conoce después de llamar. Se ajustan escalado y categorías solo con entrenamiento.
 Se conserva `unknown` como dato no reportado y se distingue `pdays=999` mediante una bandera.
 PCA usa entradas numéricas sin la etiqueta. Los costos y efectos de promoción de Monte Carlo son supuestos simulados.
-Los cuadernos incluyen resultados ejecutados. Para demostrar en Visual Studio Code abre un cuaderno, selecciona el Python de `.venv` y pulsa `Run All`. Los pasos están en `docs/ejecutar_en_vscode.txt`.
+Los cuadernos incluyen resultados ejecutados. Para demostrar en Visual Studio Code abre un cuaderno, selecciona el Python de `.venv` y pulsa `Run All`.
 
 ## Resultados
 
@@ -437,4 +307,5 @@ Confirmar la reserva del dataset con el docente. El documento solicita compartir
 Ese correo no identifica por sí solo una cuenta GitHub verificable. Compartirle la URL pública permite lectura.
 '''
 (ROOT/'README.md').write_text(readme,encoding='utf8')
-print('Informe, guía, diccionario y README preparados')
+print('Informe, diccionario y README preparados')
+
